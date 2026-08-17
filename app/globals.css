@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    /* Offset anchored sections from the fixed nav. */
+    scroll-padding-top: 5.5rem;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Large-monitor scaling. Everything is sized in rem, so lifting the root
+     font-size proportionally enlarges type, spacing, and the max-width columns
+     together — filling big screens (24"/27") without changing proportions or
+     line lengths. Laptops/13"–15" (< 1536px) are left exactly as they were. */
+  @media (min-width: 1536px) {
+    html {
+      font-size: clamp(16px, calc(12.8px + 0.28vw), 19px);
+    }
+  }
+
+  body {
+    @apply bg-ink text-cream font-sans antialiased;
+  }
+
+  /* Visible, intentional keyboard focus — accessibility floor. */
+  :focus-visible {
+    outline: 2px solid theme("colors.navy.light");
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background: theme("colors.navy.DEFAULT");
+    color: theme("colors.paper.raised");
+  }
+
+  /* Honour reduced-motion at the platform level, in addition to the
+     per-component checks in Framer Motion. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* A single hairline rule used to separate ideas without heaviness. */
+  .hairline-dark {
+    @apply border-cream/10;
+  }
+  .hairline-light {
+    @apply border-ink-text/10;
+  }
+
+  /* The accent rule that opens each section eyebrow. */
+  .accent-rule {
+    @apply h-px w-10 bg-navy-light;
+  }
+}
